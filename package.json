@@ -1,0 +1,28 @@
+{
+  "name": "digital-library-api",
+  "version": "0.1.0",
+  "description": "Workshop boilerplate: Vibe coding REST API perpustakaan digital dengan Antigravity + Cloudflare stack",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "db:create": "wrangler d1 create digital-library-db",
+    "db:migrate:local": "wrangler d1 migrations apply digital-library-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply digital-library-db --remote",
+    "db:console:local": "wrangler d1 execute digital-library-db --local --command",
+    "r2:create": "wrangler r2 bucket create digital-library-assets"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "wrangler": "^3.95.0",
+    "@cloudflare/workers-types": "^4.20250121.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

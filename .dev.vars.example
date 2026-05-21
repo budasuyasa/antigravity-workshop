@@ -1,0 +1,7 @@
+# Copy file ini menjadi .dev.vars untuk lokal development.
+# .dev.vars di-load otomatis oleh `wrangler dev`.
+# JANGAN commit file .dev.vars asli ke git.
+
+# Contoh secret (uncomment kalau dipakai)
+# JWT_SECRET="ganti-dengan-nilai-random-panjang"
+# ADMIN_API_KEY="hanya-untuk-endpoint-admin"

@@ -1,0 +1,38 @@
+name = "digital-library-api"
+main = "src/index.js"
+compatibility_date = "2025-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+# ---------------------------------------------------------------------------
+# D1 Database binding
+# Jalankan: npm run db:create
+# Lalu copy database_id dari output dan paste di bawah ini.
+# ---------------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "digital-library-db"
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+migrations_dir = "migrations"
+
+# ---------------------------------------------------------------------------
+# R2 Bucket binding (untuk book covers & member photos)
+# Jalankan: npm run r2:create
+# ---------------------------------------------------------------------------
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "digital-library-assets"
+
+# ---------------------------------------------------------------------------
+# Scheduled Worker (Cron Triggers)
+# Generate denda otomatis setiap hari pukul 00:05 UTC.
+# Tweak cron expression sesuai kebutuhan.
+# ---------------------------------------------------------------------------
+[triggers]
+crons = ["5 0 * * *"]
+
+# ---------------------------------------------------------------------------
+# Vars (non-secret env vars). Untuk secret pakai: wrangler secret put NAMA
+# ---------------------------------------------------------------------------
+[vars]
+FINE_PER_DAY_IDR = "1000"
+LOAN_DURATION_DAYS = "7"
